@@ -1,0 +1,320 @@
+/* =========================================================
+   Deutsch → Deutsch Dictionary
+   هوية بصرية مستوحاة من القواميس الألمانية الورقية الكلاسيكية:
+   ورق كريمي، أخضر "دودن" العميق، فواصل جانبية أشبه بفواصل الأحرف
+   في المعاجم المطبوعة، وخط عرض Serif للمداخل الألمانية.
+   ========================================================= */
+
+:root{
+  --paper:      #F6F1E4;
+  --paper-2:    #EFE7D3;
+  --ink:        #211D17;
+  --ink-soft:   #57503F;
+  --green:      #1B5E45;
+  --green-deep: #123E2E;
+  --green-tint: #E4EEE7;
+  --gold:       #B8873B;
+  --red:        #A6412E;
+  --line:       #DAD0B4;
+  --shadow:     0 10px 30px rgba(20,20,10,.10);
+
+  --font-arabic: 'Tajawal', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-slab: 'Zilla Slab', serif;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(27,94,69,.05), transparent 45%),
+    repeating-linear-gradient(180deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 1px, transparent 1px, transparent 3px);
+  color: var(--ink);
+  font-family: var(--font-arabic);
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+
+button, input{ font-family: inherit; }
+
+/* ---------------- Topbar ---------------- */
+.topbar{
+  background: var(--green-deep);
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.topbar__inner{
+  max-width: 1120px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 20px;
+  flex-wrap: wrap; gap: 12px;
+}
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand__mark{
+  font-family: var(--font-display);
+  font-weight:700; font-style:italic;
+  background: var(--gold);
+  color: var(--green-deep);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 18px;
+  letter-spacing: .5px;
+}
+.brand__text{ display:flex; flex-direction:column; line-height:1.2; }
+.brand__text strong{ font-family: var(--font-slab); font-size:17px; letter-spacing:.3px; }
+.brand__text span{ font-size:12px; color:#CFE3D8; }
+
+.topnav{ display:flex; gap:6px; flex-wrap:wrap; }
+.topnav__btn{
+  background:transparent; border:1px solid rgba(255,255,255,.25);
+  color:#EDEADF; padding:8px 14px; border-radius:999px;
+  cursor:pointer; font-size:13.5px; transition:.15s;
+  display:flex; align-items:center; gap:6px;
+}
+.topnav__btn:hover{ background:rgba(255,255,255,.1); }
+.topnav__btn.is-active{ background: var(--gold); color:var(--green-deep); border-color:var(--gold); font-weight:700; }
+.badge{
+  background: var(--red); color:#fff; font-size:11px;
+  border-radius:999px; padding:1px 7px; min-width:16px; text-align:center;
+}
+.topnav__btn.is-active .badge{ background: var(--green-deep); color:#fff; }
+
+/* ---------------- Layout ---------------- */
+.layout{
+  max-width: 1120px; width:100%; margin:0 auto;
+  display:flex; gap:22px; align-items:flex-start;
+  padding: 26px 20px 60px;
+  flex:1;
+}
+
+/* فواصل المستوى الجانبية — إشارة تصميمية موحية بفواصل الحروف في القواميس */
+.tabs{
+  position: sticky; top: 20px;
+  width: 128px; flex-shrink:0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+.tabs__label{
+  font-size:11px; color:var(--ink-soft); text-align:center;
+  letter-spacing:1px; margin-bottom:8px; text-transform:uppercase;
+}
+.tabs__list{ display:flex; flex-direction:column; gap:6px; }
+.tabs__list--wrap{ flex-direction:row; flex-wrap:wrap; }
+.level-tab{
+  border: 1px solid var(--line);
+  background:#fff;
+  border-radius: 8px;
+  padding: 9px 8px;
+  cursor:pointer;
+  text-align:center;
+  transition:.15s;
+  position:relative;
+}
+.level-tab strong{ display:block; font-size:13px; }
+.level-tab span{ display:block; font-size:10px; color:var(--ink-soft); font-family: var(--font-slab); direction:ltr; }
+.level-tab:hover{ border-color: var(--green); }
+.level-tab.is-active{
+  background: var(--green); border-color: var(--green); color:#fff;
+}
+.level-tab.is-active span{ color:#DDEFE6; }
+
+@media (max-width: 760px){
+  .layout{ flex-direction:column; }
+  .tabs{ width:100%; position:static; }
+  .tabs__list{ flex-direction:row; flex-wrap:wrap; }
+  .level-tab{ flex:1 1 30%; }
+}
+
+/* ---------------- Content / Views ---------------- */
+.content{ flex:1; min-width:0; }
+.view{ display:none; }
+.view.is-active{ display:block; }
+.view__title{ font-family: var(--font-slab); font-size:22px; margin: 4px 0 14px; }
+.view__row{ display:flex; align-items:center; justify-content:space-between; }
+.hint{ color: var(--ink-soft); font-size:13.5px; line-height:1.8; }
+.linkbtn{ background:none; border:none; color:var(--green); cursor:pointer; font-size:13px; text-decoration:underline; }
+
+/* ---------------- Search bar ---------------- */
+.searchbar{
+  display:flex; align-items:center; gap:10px;
+  background:#fff; border:2px solid var(--green);
+  border-radius: 12px; padding: 6px 6px 6px 14px;
+  box-shadow: var(--shadow);
+}
+.searchbar__icon{ color: var(--green-deep); flex-shrink:0; }
+.searchbar input{
+  flex:1; border:none; outline:none; font-size:17px;
+  padding: 10px 4px; background:transparent; color:var(--ink);
+  font-family: var(--font-slab);
+}
+.searchbar__go{
+  background: var(--green); color:#fff; border:none;
+  border-radius:8px; padding: 11px 22px; cursor:pointer;
+  font-weight:700; font-size:14px; transition:.15s;
+}
+.searchbar__go:hover{ background: var(--green-deep); }
+
+.suggestions{
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+}
+.suggestions button{
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:6px 12px; font-size:12.5px; cursor:pointer; direction:ltr;
+}
+.suggestions button:hover{ border-color:var(--green); color:var(--green-deep); }
+
+/* ---------------- Empty state ---------------- */
+.empty{
+  text-align:center; padding: 60px 20px; color: var(--ink-soft);
+}
+.empty__mark{
+  font-family: var(--font-display); font-style:italic; font-size:52px;
+  color: var(--gold); margin-bottom: 6px;
+}
+.empty h2{ font-family: var(--font-slab); color: var(--ink); font-size:19px; margin:6px 0; }
+.empty p{ font-size:13.5px; max-width: 420px; margin: 0 auto; }
+.empty__chips{
+  margin-top:18px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  align-items:center; font-size:13px;
+}
+.chip{
+  background: var(--green-tint); border:1px solid var(--green);
+  color: var(--green-deep); border-radius:999px; padding:6px 14px;
+  cursor:pointer; direction:ltr; font-weight:600;
+}
+.chip:hover{ background: var(--green); color:#fff; }
+
+/* ---------------- Dictionary entry card ---------------- */
+.entry-wrap{ margin-top: 18px; }
+.entry{
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  box-shadow: var(--shadow); overflow:hidden;
+}
+.entry__head{
+  padding: 22px 24px 16px;
+  border-bottom: 1px dashed var(--line);
+  display:flex; justify-content:space-between; align-items:flex-start; gap:14px;
+}
+.entry__word-row{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; direction:ltr; text-align:left; }
+.entry__article{ font-family: var(--font-slab); color: var(--green); font-size:20px; }
+.entry__word{ font-family: var(--font-display); font-weight:700; font-size:34px; color:var(--ink); }
+.entry__plural{ color: var(--ink-soft); font-size:14px; }
+.entry__meta{ direction:ltr; text-align:left; margin-top:6px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.entry__type{ font-size:12.5px; color:var(--ink-soft); font-style:italic; }
+.entry__ipa{ font-size:13px; color:var(--gold); font-family: var(--font-slab); }
+
+.entry__actions{ display:flex; gap:8px; flex-shrink:0; }
+.iconbtn{
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line); background:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:.15s; color: var(--ink-soft);
+}
+.iconbtn:hover{ border-color: var(--green); color: var(--green); }
+.iconbtn.is-on{ background: var(--gold); border-color:var(--gold); color:#fff; }
+
+.entry__level-flag{
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--green-tint); color: var(--green-deep);
+  border-radius: 999px; padding: 4px 12px; font-size:12px; font-weight:700;
+  margin: 14px 24px 0;
+}
+
+.entry__body{ padding: 16px 24px 6px; }
+.entry__definition{
+  font-size: 16px; line-height:2; color: var(--ink);
+  background: linear-gradient(180deg, #fff, var(--paper) 400%);
+  border-right: 3px solid var(--green);
+  padding: 4px 16px;
+}
+.entry__definition[dir="ltr"]{ border-right:none; border-left:3px solid var(--green); }
+
+.entry__section{ padding: 18px 24px; border-top: 1px solid var(--line); }
+.entry__section h4{
+  font-family: var(--font-slab); font-size:14px; color: var(--green-deep);
+  margin:0 0 12px; display:flex; align-items:center; gap:8px;
+}
+.entry__section h4::before{ content:""; width:8px; height:8px; background:var(--gold); border-radius:2px; display:inline-block; }
+
+.example{
+  display:flex; flex-direction:column; gap:2px; padding: 10px 0; border-bottom:1px dotted var(--line);
+}
+.example:last-child{ border-bottom:none; }
+.example__de{ direction:ltr; text-align:left; font-family: var(--font-slab); font-size:15px; }
+.example__ar{ color: var(--ink-soft); font-size:13.5px; }
+
+.pill-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.pill{
+  border-radius:999px; padding:6px 14px; font-size:13px; direction:ltr;
+}
+.pill--syn{ background: var(--green-tint); color: var(--green-deep); border:1px solid #BFDACD; }
+.pill--ant{ background:#F6E3DE; color: var(--red); border:1px solid #EAC3B8; }
+
+.speak-btn{
+  border:1px solid var(--line); background:#fff; border-radius:8px;
+  padding:4px 8px; cursor:pointer; margin-inline-start:6px; vertical-align:middle;
+  color: var(--green-deep);
+}
+.speak-btn:hover{ border-color:var(--green); }
+
+.entry__notfound{
+  padding: 40px 24px; text-align:center; color: var(--ink-soft);
+}
+.entry__notfound strong{ color: var(--ink); display:block; margin-bottom:6px; font-family: var(--font-slab); font-size:17px; }
+
+/* ---------------- Lists (favorites / history) ---------------- */
+.list-cards{ display:flex; flex-direction:column; gap:10px; }
+.list-card{
+  background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding: 12px 16px; display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; transition:.15s;
+}
+.list-card:hover{ border-color: var(--green); }
+.list-card__word{ font-family: var(--font-slab); font-size:16px; direction:ltr; }
+.list-card__word small{ color: var(--ink-soft); font-size:12px; margin-inline-start:6px; }
+.list-card__remove{ background:none; border:none; color:var(--red); cursor:pointer; font-size:16px; }
+
+/* ---------------- Translate tab ---------------- */
+.tr-select{
+  border:1px solid var(--line); border-radius:8px; padding:9px 12px;
+  font-size:14px; background:#fff; outline:none; max-width:260px;
+}
+.tr-select:focus{ border-color: var(--green); }
+.tr-textarea{
+  width:100%; min-height:110px; resize:vertical;
+  border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+  font-size:15px; font-family: var(--font-slab); outline:none;
+}
+.tr-textarea:focus{ border-color: var(--green); }
+
+/* ---------------- Settings ---------------- */
+.settings-card{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding: 18px 20px; margin-bottom:16px;
+}
+.settings-card h3{ font-family: var(--font-slab); font-size:15.5px; margin:0 0 6px; }
+.field{ display:flex; flex-direction:column; gap:5px; margin: 12px 0; font-size:13px; }
+.field input{
+  border:1px solid var(--line); border-radius:8px; padding:9px 12px;
+  font-size:14px; outline:none;
+}
+.field input:focus{ border-color: var(--green); }
+.settings-actions{ display:flex; gap:10px; margin-top:6px; }
+.btn{ border-radius:8px; padding:9px 18px; font-size:13.5px; cursor:pointer; border:1px solid var(--line); background:#fff; }
+.btn--primary{ background: var(--green); border-color:var(--green); color:#fff; font-weight:700; }
+.btn--primary:hover{ background: var(--green-deep); }
+.btn--ghost{ color: var(--red); border-color:#EAC3B8; }
+
+/* ---------------- Footer ---------------- */
+.footer{
+  text-align:center; font-size:12px; color: var(--ink-soft);
+  padding: 16px; border-top:1px solid var(--line);
+}
+
+@media (max-width: 480px){
+  .entry__word{ font-size:26px; }
+  .entry__head{ flex-direction:column; }
+}

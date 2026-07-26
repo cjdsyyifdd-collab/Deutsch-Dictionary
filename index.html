@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch → Deutsch — القاموس الألماني الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Zilla+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= الشريط العلوي ================= -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark">D→D</span>
+      <div class="brand__text">
+        <strong>Deutsch → Deutsch</strong>
+        <span>القاموس الألماني الذكي</span>
+      </div>
+    </div>
+    <nav class="topnav">
+      <button class="topnav__btn is-active" data-view="search">القاموس</button>
+      <button class="topnav__btn" data-view="favorites">المحفوظات <span id="favCount" class="badge">0</span></button>
+      <button class="topnav__btn" data-view="history">السجل</button>
+      <button class="topnav__btn" data-view="translate">ترجمة الجمل</button>
+      <button class="topnav__btn" data-view="settings">الإعدادات</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= شريط البحث + التبويب الجانبي (فواصل القاموس) ================= -->
+<main class="layout">
+
+  <!-- فواصل المستوى على طراز القاموس الورقي -->
+  <aside class="tabs" aria-label="اختر مستوى الشرح">
+    <div class="tabs__label">المستوى</div>
+    <div id="levelTabs" class="tabs__list"></div>
+  </aside>
+
+  <section class="content">
+
+    <!-- ---------- واجهة البحث ---------- -->
+    <div id="view-search" class="view is-active">
+      <form id="searchForm" class="searchbar" autocomplete="off">
+        <svg class="searchbar__icon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        <input id="searchInput" type="text" placeholder="اكتب كلمة ألمانية… z. B. Arbeit" dir="ltr">
+        <button type="submit" class="searchbar__go">ابحث</button>
+      </form>
+
+      <div id="suggestions" class="suggestions"></div>
+
+      <div id="entryWrap" class="entry-wrap"></div>
+
+      <div id="emptyState" class="empty">
+        <div class="empty__mark">§</div>
+        <h2>ابحث عن أي كلمة أو جملة ألمانية</h2>
+        <p>سيتم شرحها بالألمانية نفسها، بالمستوى الذي تختاره من القائمة الجانبية.</p>
+        <div class="empty__chips">
+          <span>جرّب:</span>
+          <button class="chip" data-try="Arbeit">Arbeit</button>
+          <button class="chip" data-try="Schule">Schule</button>
+          <button class="chip" data-try="gehen">gehen</button>
+          <button class="chip" data-try="Freund">Freund</button>
+          <button class="chip" data-try="Buch">Buch</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- المحفوظات ---------- -->
+    <div id="view-favorites" class="view">
+      <h2 class="view__title">الكلمات المحفوظة</h2>
+      <div id="favList" class="list-cards"></div>
+      <p id="favEmpty" class="hint">لا توجد كلمات محفوظة بعد. اضغط على أيقونة النجمة بجانب أي كلمة لحفظها هنا.</p>
+    </div>
+
+    <!-- ---------- السجل ---------- -->
+    <div id="view-history" class="view">
+      <div class="view__row">
+        <h2 class="view__title">سجل البحث</h2>
+        <button id="clearHistory" class="linkbtn">مسح السجل</button>
+      </div>
+      <div id="histList" class="list-cards"></div>
+      <p id="histEmpty" class="hint">لم تبحث عن أي كلمة بعد.</p>
+    </div>
+
+    <!-- ---------- ترجمة الجمل ---------- -->
+    <div id="view-translate" class="view">
+      <h2 class="view__title">ترجمة الجمل</h2>
+
+      <div id="translateNoApi" class="settings-card">
+        <h3>هذه الميزة تحتاج تفعيل مصدر ذكاء اصطناعي</h3>
+        <p class="hint">
+          لترجمة جمل حرة (وليست فقط كلمات القاموس)، أدخل بيانات API متوافقة مع
+          OpenAI Chat Completions من صفحة الإعدادات أولاً.
+        </p>
+        <button class="btn btn--primary" id="goToSettingsFromTranslate">الذهاب إلى الإعدادات</button>
+      </div>
+
+      <div id="translateBox" class="entry" style="display:none;">
+        <div class="entry__head" style="border-bottom:none;">
+          <div class="field" style="width:100%;">
+            <span>اتجاه الترجمة</span>
+            <select id="translateDirection" class="tr-select">
+              <option value="de-ar">ألماني → عربي</option>
+              <option value="ar-de">عربي → ألماني</option>
+            </select>
+          </div>
+        </div>
+        <div class="entry__body">
+          <textarea id="translateInput" class="tr-textarea" placeholder="اكتب الجملة هنا…"></textarea>
+          <div class="settings-actions">
+            <button id="translateBtn" class="btn btn--primary">ترجم</button>
+            <button id="translateSpeak" class="btn btn--ghost" style="display:none;">🔊 نطق</button>
+          </div>
+        </div>
+        <div class="entry__section" id="translateResultWrap" style="display:none;">
+          <h4>الترجمة</h4>
+          <p id="translateResult" class="entry__definition" dir="auto"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- الإعدادات ---------- -->
+    <div id="view-settings" class="view">
+      <h2 class="view__title">الإعدادات</h2>
+
+      <div class="settings-card">
+        <h3>مستوى الشرح الافتراضي</h3>
+        <p class="hint">يُستخدم هذا المستوى تلقائياً عند فتح التطبيق.</p>
+        <div id="defaultLevelPicker" class="tabs__list tabs__list--wrap"></div>
+      </div>
+
+      <div class="settings-card">
+        <h3>مصدر التعريفات (اختياري)</h3>
+        <p class="hint">
+          التطبيق يعمل افتراضياً بقاموس تجريبي محلي لعدد من الكلمات.
+          لتفعيل شرح أي كلمة ألمانية تلقائياً بالذكاء الاصطناعي، أدخل بيانات اتصال متوافقة
+          مع واجهة OpenAI (Chat Completions). لن يغادر مفتاحك هذا الجهاز؛ يُحفظ محلياً فقط.
+        </p>
+        <label class="field">
+          <span>رابط الـ API (Endpoint)</span>
+          <input id="apiEndpoint" type="text" dir="ltr" placeholder="https://api.example.com/v1/chat/completions">
+        </label>
+        <label class="field">
+          <span>مفتاح API</span>
+          <input id="apiKey" type="password" dir="ltr" placeholder="sk-...">
+        </label>
+        <label class="field">
+          <span>اسم النموذج (Model)</span>
+          <input id="apiModel" type="text" dir="ltr" placeholder="gpt-4o-mini">
+        </label>
+        <div class="settings-actions">
+          <button id="saveApi" class="btn btn--primary">حفظ</button>
+          <button id="clearApi" class="btn btn--ghost">إزالة</button>
+        </div>
+        <p id="apiStatus" class="hint"></p>
+      </div>
+
+      <div class="settings-card">
+        <h3>النطق الصوتي</h3>
+        <p class="hint">يستخدم التطبيق خاصية النطق المدمجة في المتصفح (Web Speech API) — لا حاجة لأي اتصال أو مفتاح.</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Deutsch → Deutsch Dictionary — نموذج أولي ثابت (Static Prototype)</span>
+</footer>
+
+<script src="js/dictionary-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
